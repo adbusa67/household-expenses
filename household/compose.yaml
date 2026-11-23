@@ -1,0 +1,21 @@
+name: actual-household
+services:
+  private:
+    image: ghcr.io/actualbudget/actual-server:26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6
+    profiles: [private]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5006:5006"
+    volumes:
+      - private-data:/data
+  demo:
+    image: ghcr.io/actualbudget/actual-server:26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6
+    profiles: [demo]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5007:5006"
+    volumes:
+      - demo-data:/data
+volumes:
+  private-data:
+  demo-data:

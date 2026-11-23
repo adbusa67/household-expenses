@@ -1,3 +1,19 @@
+# Local household expense tracker
+
+Track both partners' spending in one CAD budget, with separate registers for Amex, Scotiabank, TD and Vanilla prepaid cards. The household setup runs the official Actual Budget 26.11.0 release on this computer.
+
+**[Open the household setup and import guide](household/README.md)** for the private budget, demo login, monthly imports and prepaid checkout walkthrough. Run the household commands inside the `household` directory.
+
+## Why Actual Budget
+
+We selected Actual for its local-first client, monthly file imports, household-wide reports, and support for a transfer inside a split credit-card purchase. Its MIT license permits a public fork with the copyright and license notice preserved. Firefly III also supports self-hosting and uses a separate data importer. GnuCash supports double-entry desktop accounting. Actual provides the household workflow in one browser interface. [Actual releases](https://github.com/actualbudget/actual/releases) · [MIT license](LICENSE.txt) · [Firefly III importer](https://github.com/firefly-iii/data-importer) · [GnuCash](https://www.gnucash.org/)
+
+## Hosting
+
+The household servers bind to this computer's loopback interface and keep their databases in separate persistent Docker volumes. We chose local Docker because the standard Vercel Functions filesystem cannot persist Actual's SQLite and sync files across restarts. [Actual Docker installation](https://actualbudget.org/docs/install/docker/) · [Vercel filesystem support](https://vercel.com/docs/functions/runtimes#file-system-support)
+
+---
+
 <p align="center">
   <img src="/demo.png" alt="Actualbudget" />
 </p>

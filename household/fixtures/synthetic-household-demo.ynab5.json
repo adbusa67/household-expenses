@@ -1,0 +1,489 @@
+{
+  "budget": {
+    "id": "3925d98a-46fc-51ad-84d5-f6f17112a54a",
+    "name": "Synthetic Household Demo",
+    "first_month": "2026-01-01",
+    "last_month": "2026-01-01",
+    "date_format": {
+      "format": "YYYY-MM-DD"
+    },
+    "currency_format": {
+      "iso_code": "CAD"
+    },
+    "accounts": [
+      {
+        "id": "7e8f391a-6afb-552a-b33e-cbf580630c49",
+        "name": "TD Chequing",
+        "type": "checking",
+        "on_budget": true,
+        "closed": false,
+        "note": null,
+        "balance": 7674050,
+        "cleared_balance": 7674050,
+        "uncleared_balance": 0,
+        "transfer_payee_id": "9389127f-5527-5cf3-a69c-64a150a12abc",
+        "deleted": false
+      },
+      {
+        "id": "2cdec081-a242-572e-8bad-d4551b64c9b7",
+        "name": "Spouse Scotiabank Chequing",
+        "type": "checking",
+        "on_budget": true,
+        "closed": false,
+        "note": null,
+        "balance": 1500000,
+        "cleared_balance": 1500000,
+        "uncleared_balance": 0,
+        "transfer_payee_id": "089f7c7b-c2d2-5b62-bec6-e331731d38df",
+        "deleted": false
+      },
+      {
+        "id": "d4fada69-9601-56c2-bc91-93f6bbb1dc0c",
+        "name": "Amex",
+        "type": "creditCard",
+        "on_budget": true,
+        "closed": false,
+        "note": null,
+        "balance": 0,
+        "cleared_balance": 0,
+        "uncleared_balance": 0,
+        "transfer_payee_id": "b7c06016-711e-5353-918a-1c2a281aa650",
+        "deleted": false
+      },
+      {
+        "id": "15b58842-a195-5323-8970-e3004a782743",
+        "name": "Vanilla Prepaid",
+        "type": "cash",
+        "on_budget": true,
+        "closed": false,
+        "note": null,
+        "balance": 95000,
+        "cleared_balance": 95000,
+        "uncleared_balance": 0,
+        "transfer_payee_id": "764c62db-d018-5af8-a11a-c8af9bf7109f",
+        "deleted": false
+      },
+      {
+        "id": "2978ccd1-b8bc-56b6-9eb1-e88f720972c8",
+        "name": "TD Credit Card",
+        "type": "creditCard",
+        "on_budget": true,
+        "closed": false,
+        "note": null,
+        "balance": 0,
+        "cleared_balance": 0,
+        "uncleared_balance": 0,
+        "transfer_payee_id": "c5c60d0e-f458-504b-8d7c-428062a7030e",
+        "deleted": false
+      },
+      {
+        "id": "e9ba4727-3dc0-552c-b99a-6be51c85a368",
+        "name": "Scotiabank Credit Card",
+        "type": "creditCard",
+        "on_budget": true,
+        "closed": false,
+        "note": null,
+        "balance": 0,
+        "cleared_balance": 0,
+        "uncleared_balance": 0,
+        "transfer_payee_id": "4230df13-be0a-5bc3-aa3a-e2bfc0d16279",
+        "deleted": false
+      }
+    ],
+    "payees": [
+      {
+        "id": "9389127f-5527-5cf3-a69c-64a150a12abc",
+        "name": "Transfer: TD Chequing",
+        "transfer_account_id": "7e8f391a-6afb-552a-b33e-cbf580630c49",
+        "deleted": false
+      },
+      {
+        "id": "089f7c7b-c2d2-5b62-bec6-e331731d38df",
+        "name": "Transfer: Spouse Scotiabank Chequing",
+        "transfer_account_id": "2cdec081-a242-572e-8bad-d4551b64c9b7",
+        "deleted": false
+      },
+      {
+        "id": "b7c06016-711e-5353-918a-1c2a281aa650",
+        "name": "Transfer: Amex",
+        "transfer_account_id": "d4fada69-9601-56c2-bc91-93f6bbb1dc0c",
+        "deleted": false
+      },
+      {
+        "id": "764c62db-d018-5af8-a11a-c8af9bf7109f",
+        "name": "Transfer: Vanilla Prepaid",
+        "transfer_account_id": "15b58842-a195-5323-8970-e3004a782743",
+        "deleted": false
+      },
+      {
+        "id": "c5c60d0e-f458-504b-8d7c-428062a7030e",
+        "name": "Transfer: TD Credit Card",
+        "transfer_account_id": "2978ccd1-b8bc-56b6-9eb1-e88f720972c8",
+        "deleted": false
+      },
+      {
+        "id": "4230df13-be0a-5bc3-aa3a-e2bfc0d16279",
+        "name": "Transfer: Scotiabank Credit Card",
+        "transfer_account_id": "e9ba4727-3dc0-552c-b99a-6be51c85a368",
+        "deleted": false
+      },
+      {
+        "id": "796dff22-25e0-5895-b666-bda1e732fa20",
+        "name": "Starting Balance",
+        "transfer_account_id": null,
+        "deleted": false
+      },
+      {
+        "id": "3ef3d32f-5105-5029-86b4-0881af087adf",
+        "name": "Example Employer",
+        "transfer_account_id": null,
+        "deleted": false
+      },
+      {
+        "id": "185bdbfe-a7e1-5fab-99eb-eea62d8980f5",
+        "name": "Example Spouse Employer",
+        "transfer_account_id": null,
+        "deleted": false
+      },
+      {
+        "id": "f0a03633-8c99-5990-9aac-6c765f0bc355",
+        "name": "Example Landlord",
+        "transfer_account_id": null,
+        "deleted": false
+      },
+      {
+        "id": "72302819-b8e4-5d51-a80d-ca384f9757a7",
+        "name": "Example Vanilla retailer",
+        "transfer_account_id": null,
+        "deleted": false
+      },
+      {
+        "id": "147cf61b-7d4f-5fde-ac14-4ab3aac439ef",
+        "name": "Example Grocer",
+        "transfer_account_id": null,
+        "deleted": false
+      },
+      {
+        "id": "da233c8f-4852-5f42-8680-8b0bd20c30f2",
+        "name": "Example Fuel",
+        "transfer_account_id": null,
+        "deleted": false
+      }
+    ],
+    "category_groups": [
+      {
+        "id": "b9bda0a6-1868-536f-80c3-82765ba7adeb",
+        "name": "Internal Master Category",
+        "hidden": false,
+        "deleted": false
+      },
+      {
+        "id": "522e0a54-b897-5429-b5dd-eb3fdfb1248d",
+        "name": "Household",
+        "hidden": false,
+        "deleted": false
+      }
+    ],
+    "categories": [
+      {
+        "id": "a67ad233-4cec-57fb-9f5e-295fa951543d",
+        "category_group_id": "b9bda0a6-1868-536f-80c3-82765ba7adeb",
+        "name": "Inflow: Ready to Assign",
+        "hidden": false,
+        "note": null,
+        "budgeted": 0,
+        "activity": 0,
+        "balance": 0,
+        "deleted": false
+      },
+      {
+        "id": "3bd2509f-5163-57de-95ca-402c1e300ecc",
+        "category_group_id": "522e0a54-b897-5429-b5dd-eb3fdfb1248d",
+        "name": "Rent",
+        "hidden": false,
+        "note": null,
+        "budgeted": 0,
+        "activity": 0,
+        "balance": 0,
+        "deleted": false
+      },
+      {
+        "id": "64d0d314-c409-5639-a5a1-8c79677909eb",
+        "category_group_id": "522e0a54-b897-5429-b5dd-eb3fdfb1248d",
+        "name": "Groceries",
+        "hidden": false,
+        "note": null,
+        "budgeted": 0,
+        "activity": 0,
+        "balance": 0,
+        "deleted": false
+      },
+      {
+        "id": "3741a0c0-29d0-55ec-873e-9a4cee75db99",
+        "category_group_id": "522e0a54-b897-5429-b5dd-eb3fdfb1248d",
+        "name": "Fuel",
+        "hidden": false,
+        "note": null,
+        "budgeted": 0,
+        "activity": 0,
+        "balance": 0,
+        "deleted": false
+      },
+      {
+        "id": "4f278ba9-3219-50cd-9bbe-6b2bb2bcd585",
+        "category_group_id": "522e0a54-b897-5429-b5dd-eb3fdfb1248d",
+        "name": "Card Fees",
+        "hidden": false,
+        "note": null,
+        "budgeted": 0,
+        "activity": 0,
+        "balance": 0,
+        "deleted": false
+      }
+    ],
+    "transactions": [
+      {
+        "id": "cd57a373-6112-524a-8103-d8ab7742da90",
+        "account_id": "7e8f391a-6afb-552a-b33e-cbf580630c49",
+        "date": "2026-01-01",
+        "amount": 5000000,
+        "memo": null,
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "796dff22-25e0-5895-b666-bda1e732fa20",
+        "category_id": "a67ad233-4cec-57fb-9f5e-295fa951543d",
+        "transfer_account_id": null,
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "30e8a240-e14b-5955-9d56-f648d27a6d5c",
+        "account_id": "2cdec081-a242-572e-8bad-d4551b64c9b7",
+        "date": "2026-01-01",
+        "amount": 1000000,
+        "memo": null,
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "796dff22-25e0-5895-b666-bda1e732fa20",
+        "category_id": "a67ad233-4cec-57fb-9f5e-295fa951543d",
+        "transfer_account_id": null,
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "0c7a622c-9123-52b9-a0e9-2b5bc7ab46e4",
+        "account_id": "7e8f391a-6afb-552a-b33e-cbf580630c49",
+        "date": "2026-01-02",
+        "amount": 3000000,
+        "memo": "Synthetic salary",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "3ef3d32f-5105-5029-86b4-0881af087adf",
+        "category_id": "a67ad233-4cec-57fb-9f5e-295fa951543d",
+        "transfer_account_id": null,
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "90a35066-bc7f-573c-af45-25c24c697690",
+        "account_id": "7e8f391a-6afb-552a-b33e-cbf580630c49",
+        "date": "2026-01-12",
+        "amount": -325950,
+        "memo": "Amex statement payment",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "b7c06016-711e-5353-918a-1c2a281aa650",
+        "category_id": null,
+        "transfer_account_id": "d4fada69-9601-56c2-bc91-93f6bbb1dc0c",
+        "transfer_transaction_id": "9d16e30f-e7f4-5227-8ba6-f71d425fa85a",
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "9d16e30f-e7f4-5227-8ba6-f71d425fa85a",
+        "account_id": "d4fada69-9601-56c2-bc91-93f6bbb1dc0c",
+        "date": "2026-01-12",
+        "amount": 325950,
+        "memo": "Amex statement payment",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "9389127f-5527-5cf3-a69c-64a150a12abc",
+        "category_id": null,
+        "transfer_account_id": "7e8f391a-6afb-552a-b33e-cbf580630c49",
+        "transfer_transaction_id": "90a35066-bc7f-573c-af45-25c24c697690",
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "c120a854-4963-5491-9c16-7d62f57e489a",
+        "account_id": "2cdec081-a242-572e-8bad-d4551b64c9b7",
+        "date": "2026-01-02",
+        "amount": 2000000,
+        "memo": "Synthetic spouse salary",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "185bdbfe-a7e1-5fab-99eb-eea62d8980f5",
+        "category_id": "a67ad233-4cec-57fb-9f5e-295fa951543d",
+        "transfer_account_id": null,
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "f24ed52a-9d58-5816-b8e2-7c3fe269ead0",
+        "account_id": "2cdec081-a242-572e-8bad-d4551b64c9b7",
+        "date": "2026-01-04",
+        "amount": -1500000,
+        "memo": "Synthetic rent",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "f0a03633-8c99-5990-9aac-6c765f0bc355",
+        "category_id": "3bd2509f-5163-57de-95ca-402c1e300ecc",
+        "transfer_account_id": null,
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "51ac29a1-2414-544d-ac16-cb52dff939e3",
+        "account_id": "d4fada69-9601-56c2-bc91-93f6bbb1dc0c",
+        "date": "2026-01-03",
+        "amount": -205950,
+        "memo": "Single checkout includes 200 prepaid load and 5.95 fee",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "72302819-b8e4-5d51-a80d-ca384f9757a7",
+        "category_id": null,
+        "transfer_account_id": null,
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "2ab5650d-47d6-5cca-be66-8f4f8aab05a9",
+        "account_id": "15b58842-a195-5323-8970-e3004a782743",
+        "date": "2026-01-03",
+        "amount": 200000,
+        "memo": "Vanilla prepaid load",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "b7c06016-711e-5353-918a-1c2a281aa650",
+        "category_id": null,
+        "transfer_account_id": "d4fada69-9601-56c2-bc91-93f6bbb1dc0c",
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "013ef2b6-3e6f-5a9e-a919-ced0fb7b14de",
+        "account_id": "d4fada69-9601-56c2-bc91-93f6bbb1dc0c",
+        "date": "2026-01-05",
+        "amount": -120000,
+        "memo": "Synthetic Amex groceries",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "147cf61b-7d4f-5fde-ac14-4ab3aac439ef",
+        "category_id": "64d0d314-c409-5639-a5a1-8c79677909eb",
+        "transfer_account_id": null,
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "bbfc7fe8-11b1-5500-ae58-545fe7c112ed",
+        "account_id": "15b58842-a195-5323-8970-e3004a782743",
+        "date": "2026-01-06",
+        "amount": -65000,
+        "memo": "Synthetic prepaid groceries",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "147cf61b-7d4f-5fde-ac14-4ab3aac439ef",
+        "category_id": "64d0d314-c409-5639-a5a1-8c79677909eb",
+        "transfer_account_id": null,
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      },
+      {
+        "id": "30b219a6-2c55-5fe0-874c-eaa912b7fcbc",
+        "account_id": "15b58842-a195-5323-8970-e3004a782743",
+        "date": "2026-01-07",
+        "amount": -40000,
+        "memo": "Synthetic prepaid fuel",
+        "cleared": "cleared",
+        "approved": true,
+        "flag_color": null,
+        "flag_name": null,
+        "payee_id": "da233c8f-4852-5f42-8680-8b0bd20c30f2",
+        "category_id": "3741a0c0-29d0-55ec-873e-9a4cee75db99",
+        "transfer_account_id": null,
+        "transfer_transaction_id": null,
+        "matched_transaction_id": null,
+        "import_id": null,
+        "deleted": false
+      }
+    ],
+    "subtransactions": [
+      {
+        "id": "a5f39d10-1b15-5c9d-b8a6-b789b007468e",
+        "transaction_id": "51ac29a1-2414-544d-ac16-cb52dff939e3",
+        "amount": -200000,
+        "memo": "Vanilla prepaid load",
+        "payee_id": "764c62db-d018-5af8-a11a-c8af9bf7109f",
+        "category_id": null,
+        "transfer_account_id": "15b58842-a195-5323-8970-e3004a782743",
+        "deleted": false
+      },
+      {
+        "id": "70739266-f7e5-5a80-b894-1785570ca152",
+        "transaction_id": "51ac29a1-2414-544d-ac16-cb52dff939e3",
+        "amount": -5950,
+        "memo": "Vanilla activation fee",
+        "payee_id": null,
+        "category_id": "4f278ba9-3219-50cd-9bbe-6b2bb2bcd585",
+        "transfer_account_id": null,
+        "deleted": false
+      }
+    ],
+    "months": [],
+    "scheduled_transactions": [],
+    "scheduled_subtransactions": [],
+    "payee_locations": []
+  }
+}

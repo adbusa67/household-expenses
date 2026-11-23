@@ -1,0 +1,13 @@
+# Ignore all local data and imports; only the explicitly synthetic fixtures are shareable.
+*
+!README.md
+!compose.yaml
+!demo-login.py
+!.gitignore
+!fixtures/
+fixtures/*
+!fixtures/td-chequing.csv
+!fixtures/scotiabank-chequing.csv
+!fixtures/amex.csv
+!fixtures/vanilla-prepaid.csv
+!fixtures/synthetic-household-demo.ynab5.json
