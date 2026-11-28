@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Household ledger</title>
+  <link rel="stylesheet" href="/ledger.css">
+  <script type="module" src="/ledger.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>Household ledger</span>
+    <span class="currency">CAD</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Household overview</h1>
+        <p>Track accounts, prepaid purchases and linked transfers.</p>
+      </div>
+      <div class="actions">
+        <button id="open-manual" class="secondary" type="button">Add transaction</button>
+        <button id="open-import" class="primary" type="button">Import statement</button>
+      </div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section class="summary" aria-label="Household totals">
+      <div><span>Combined balance</span><strong id="overall">—</strong></div>
+      <div><span>Recorded inflows</span><strong id="inflows">—</strong></div>
+      <div><span>Recorded spending</span><strong id="spending">—</strong></div>
+    </section>
+    <div class="workspace">
+      <section class="accounts-panel" aria-labelledby="accounts-title">
+        <h2 id="accounts-title">Accounts</h2>
+        <ul id="accounts" class="accounts"></ul>
+      </section>
+      <section class="entries-panel" aria-labelledby="entries-title">
+        <div class="section-top">
+          <h2 id="entries-title">Transactions</h2>
+          <label class="account-picker"><span class="sr-only">Filter by account</span><select id="account-filter"><option value="">All accounts</option></select></label>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Payee</th><th>Account</th><th>Category</th><th class="number">Amount</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="transactions"></tbody>
+          </table>
+        </div>
+        <p class="history-limit" id="history-limit" hidden>Showing the latest 200 recorded transactions and their linked transfers.</p>
+        <p class="empty" id="empty" hidden>No transactions to display.</p>
+      </section>
+    </div>
+  </main>
+  <dialog id="manual-dialog" aria-labelledby="manual-title">
+    <form id="manual-form">
+      <div class="dialog-title"><h2 id="manual-title">Add transaction</h2><button class="close" type="button" aria-label="Close" data-close>×</button></div>
+      <div class="fields">
+        <label>Account<select id="manual-account" required></select></label>
+        <label>Date<input id="manual-date" type="date" required></label>
+        <label>Payee<input id="manual-payee" required maxlength="100" autocomplete="off"></label>
+        <label>Amount<input id="manual-amount" inputmode="decimal" required placeholder="−205.95"></label>
+        <label>Type<select id="manual-type"><option value="standard">Standard transaction</option><option value="transfer">Transfer</option><option value="checkout">Prepaid load with fee</option></select></label>
+        <label id="manual-category-field">Category<select id="manual-category" required></select></label>
+        <label id="destination-field" hidden>Destination account<select id="manual-destination"></select></label>
+        <label id="load-field" hidden>Prepaid load amount<input id="manual-load" inputmode="decimal" placeholder="200.00"></label>
+        <label id="fee-field" hidden>Activation fee (optional)<input id="manual-fee" inputmode="decimal" placeholder="5.95"></label>
+      </div>
+      <p class="hint">Use a negative amount for an outflow. Enter the merchant name only.</p>
+      <p id="manual-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button class="primary" type="submit">Save transaction</button></div>
+    </form>
+  </dialog>
+  <dialog id="import-dialog" class="import-dialog" aria-labelledby="import-title">
+    <div class="dialog-title"><h2 id="import-title">Import statement</h2><button class="close" type="button" aria-label="Close" data-close>×</button></div>
+    <form id="import-form">
+      <div class="fields">
+        <label>Account<select id="import-account" required></select></label>
+        <label>CSV file<input id="import-file" type="file" accept=".csv,text/csv" required></label>
+      </div>
+      <p class="hint">Your file stays in this browser. Only selected, mapped transactions are sent when you save.</p>
+      <div id="mapping" hidden>
+        <div class="fields">
+          <label>Date column<select id="date-column" required></select></label>
+          <label>Payee column<select id="payee-column" required></select></label>
+          <label>Date format<select id="date-format"><option value="ymd">YYYY-MM-DD</option><option value="mdy">MM/DD/YYYY</option><option value="dmy">DD/MM/YYYY</option></select></label>
+          <label>Amount layout<select id="amount-mode"><option value="signed">Single signed amount</option><option value="separate">Separate debit and credit</option></select></label>
+          <label id="amount-field">Amount column<select id="amount-column"></select></label>
+          <label id="debit-field" hidden>Debit column<select id="debit-column"></select></label>
+          <label id="credit-field" hidden>Credit column<select id="credit-column"></select></label>
+        </div>
+        <label class="check" id="flip-field"><input id="flip-sign" type="checkbox"> Flip signs</label>
+        <p class="hint" id="amount-hint">Debits are negative and credits are positive in the preview.</p>
+        <button type="submit" class="secondary">Preview transactions</button>
+      </div>
+    </form>
+    <section id="preview" hidden aria-label="Statement preview">
+      <div class="preview-heading"><h3>Preview</h3><span id="preview-count"></span></div>
+      <p class="hint">Review repeated same-day amounts and deselect transfer credits that already appear from another account.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Save</th><th>Date</th><th>Payee</th><th class="number">Amount</th><th>Category or transfer</th></tr></thead>
+        <tbody id="preview-rows"></tbody>
+      </table></div>
+      <div class="dialog-actions"><button class="primary" id="save-import" type="button">Save selected</button></div>
+    </section>
+    <p id="import-error" class="error" role="alert"></p>
+  </dialog>
+</body>
+</html>

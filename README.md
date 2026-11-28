@@ -10,6 +10,8 @@ We selected Actual for its local-first client, monthly file imports, household-w
 
 ## Hosting
 
+The optional [hosted household ledger](household/cloud/README.md) runs on Vercel with transaction tables in Turso. CSV files are parsed in the browser. This hosted ledger is separate from the local Actual Budget below.
+
 The household servers bind to this computer's loopback interface and keep their databases in separate persistent Docker volumes. We chose local Docker because the standard Vercel Functions filesystem cannot persist Actual's SQLite and sync files across restarts. [Actual Docker installation](https://actualbudget.org/docs/install/docker/) · [Vercel filesystem support](https://vercel.com/docs/functions/runtimes#file-system-support)
 
 ---
