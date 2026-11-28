@@ -1,3 +1,4 @@
+import { aiConfigured, classifyMerchants } from '../lib/classify.mjs';
 import { createClient } from '@libsql/client';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { init, importTransactions, readLedger, updateSplits } from '../lib/ledger.mjs';
@@ -40,7 +41,12 @@ export default async function handler(req,res) {
     if (req.method === 'GET') {
       const month = new URL(req.url || '/', 'https://localhost').searchParams.get('month');
       if (month !== null && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return reply(res,400,{error:'Invalid month'});
-      return reply(res,200,await readLedger(db, month));
+      return reply(res,200,{...await readLedger(db, month), ai_configured: aiConfigured()});
+    }
+    if (req.method === 'POST' && req.body?.classification !== undefined) {
+      if (!aiConfigured()) return reply(res,503,{error:'AI categorization is not configured'});
+      try { return reply(res,200,{categories:await classifyMerchants(req.body.classification)}); }
+      catch { return reply(res,422,{error:'AI could not categorize these merchants'}); }
     }
     try { return reply(res,200,await (req.method === 'PATCH' ? updateSplits(db,req.body) : importTransactions(db,req.body))); }
     catch (e) { if (/^(Invalid|Splits must|Source ID conflicts|Transaction limit)/.test(e.message)) return reply(res,400,{error:e.message}); throw e; }

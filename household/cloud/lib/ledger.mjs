@@ -71,12 +71,16 @@ export async function updateSplits(db, body) {
 export async function readLedger(db, month = null) {
   const recent = "SELECT id FROM transactions WHERE (? IS NULL OR substr(date,1,7)=?) ORDER BY date DESC,id DESC LIMIT 200";
   const args = [month, month];
-  const [a,t,s,totals] = await db.batch([
+  const [a,t,s,totals,categories] = await db.batch([
     `SELECT a.id,a.name, COALESCE((SELECT SUM(amount_cents) FROM transactions WHERE account_id=a.id),0)-COALESCE((SELECT SUM(amount_cents) FROM splits WHERE transfer_account_id=a.id),0) AS balance_cents FROM accounts a ORDER BY a.rowid`,
     {sql: `SELECT id,account_id,date,payee,amount_cents FROM transactions WHERE id IN (${recent}) ORDER BY date DESC,id DESC`, args},
     {sql: `SELECT transaction_id,category,amount_cents,transfer_account_id FROM splits WHERE transaction_id IN (${recent}) ORDER BY transaction_id,position`, args},
     `SELECT substr(t.date,1,7) AS month, SUM(CASE WHEN s.transfer_account_id IS NULL AND s.category <> 'Opening Balance' AND s.amount_cents<0 THEN -s.amount_cents ELSE 0 END) AS spending_cents, SUM(CASE WHEN s.transfer_account_id IS NULL AND s.category <> 'Opening Balance' AND s.amount_cents>0 THEN s.amount_cents ELSE 0 END) AS income_cents FROM splits s JOIN transactions t ON t.id=s.transaction_id GROUP BY substr(t.date,1,7) ORDER BY month DESC LIMIT 120`,
+    `SELECT substr(t.date,1,7) AS month, s.category, SUM(-s.amount_cents) AS spending_cents
+      FROM splits s JOIN transactions t ON t.id=s.transaction_id
+      WHERE s.transfer_account_id IS NULL AND s.category NOT IN ('Opening Balance','Income','Credit Card Payment')
+      GROUP BY month,s.category HAVING SUM(-s.amount_cents)>0 ORDER BY month DESC`,
   ], 'read');
   const grouped = new Map(); for (const x of s.rows) { const key=String(x.transaction_id); if(!grouped.has(key)) grouped.set(key,[]); grouped.get(key).push({category:x.category,amount_cents:Number(x.amount_cents),transfer_account_id:x.transfer_account_id}); }
-  return {accounts:a.rows.map(row => ({...row,balance_cents:Number(row.balance_cents)})),transactions:t.rows.map(row => ({...row,id:Number(row.id),amount_cents:Number(row.amount_cents),splits:grouped.get(String(row.id)) || []})),monthly_totals:totals.rows.map(row => ({...row,spending_cents:Number(row.spending_cents),income_cents:Number(row.income_cents)}))};
+  return {accounts:a.rows.map(row => ({...row,balance_cents:Number(row.balance_cents)})),transactions:t.rows.map(row => ({...row,id:Number(row.id),amount_cents:Number(row.amount_cents),splits:grouped.get(String(row.id)) || []})),category_totals:categories.rows.map(row => ({...row,spending_cents:Number(row.spending_cents)})),monthly_totals:totals.rows.map(row => ({...row,spending_cents:Number(row.spending_cents),income_cents:Number(row.income_cents)}))};
 }

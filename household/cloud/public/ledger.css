@@ -86,3 +86,7 @@ dialog::backdrop { background: #1f332bb0; }
 }
 .edit-entry { border: 0; background: transparent; color: var(--green); text-decoration: underline; padding: 5px; }
 .history-limit { color: var(--muted); font-size: .8rem; padding: 11px 15px; }
+
+.category-chart { margin-block: 1rem; }
+#category-chart { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+#category-chart ul { padding-inline-start: 1.5rem; }

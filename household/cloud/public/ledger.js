@@ -41,10 +41,46 @@ function describeSplits(row) {
   }).join(' · ');
 }
 
+let categoryTotals = [];
+const chartColors = ['#08695b','#4772a6','#b05139','#a77321','#8152a1','#328180','#526371','#ba557f'];
+
+function renderCategories(month) {
+  const sums = new Map();
+  for (const row of categoryTotals) {
+    if (!month || row.month === month) sums.set(row.category, (sums.get(row.category) || 0) + row.spending_cents);
+  }
+  const ordered = [...sums].sort((a,b) => b[1] - a[1]);
+  const groups = ordered.length > 8 ? [...ordered.slice(0,7), ['Remaining categories', ordered.slice(7).reduce((n, [,v]) => n + v, 0)]] : ordered;
+  const panel = $('category-chart');
+  if (!groups.length) {
+    panel.replaceChildren(element('p', 'No categorized spending for this period.'));
+    return;
+  }
+  const canvas = element('canvas');
+  canvas.width = canvas.height = 180;
+  canvas.setAttribute('aria-hidden', 'true');
+  const context = canvas.getContext('2d');
+  const legend = element('ul');
+  const total = groups.reduce((sum, [, value]) => sum + value, 0);
+  let angle = -Math.PI / 2;
+  for (const [[category, value], index] of groups.map((group, index) => [group, index])) {
+    const finish = angle + (value / total) * Math.PI * 2;
+    context.beginPath();
+    context.arc(90, 90, 71, angle, finish);
+    context.lineWidth = 29;
+    context.strokeStyle = chartColors[index];
+    context.stroke();
+    angle = finish;
+    legend.append(element('li', category + ' · ' + money(value) + ' (' + Math.round(value * 100 / total) + '%)'));
+  }
+  panel.replaceChildren(canvas, legend);
+}
+
 function render() {
   const selected = $('account-filter').value;
   $('overall').textContent = money(accounts.reduce((total, account) => total + account.balance_cents, 0));
   const month = $('month-filter').value;
+  renderCategories(month);
   const visibleTotals = month ? totals.filter(row => row.month === month) : totals;
   $('inflows').textContent = money(visibleTotals.reduce((total, month) => total + month.income_cents, 0));
   $('spending').textContent = money(visibleTotals.reduce((total, month) => total + month.spending_cents, 0));
@@ -120,6 +156,8 @@ async function refresh(message = '') {
   accounts = data.accounts;
   transactions = data.transactions;
   totals = data.monthly_totals;
+  categoryTotals = data.category_totals || [];
+  $('ai-categories').hidden = !data.ai_configured;
   const formatter = new Intl.DateTimeFormat('en-CA', {month: 'long', year: 'numeric', timeZone: 'UTC'});
   fillOptions($('month-filter'), totals.map(({month}) => [month, formatter.format(new Date(month + '-01T00:00:00Z'))]), 'All months');
   $('month-filter').value = requestedMonth;
@@ -321,10 +359,8 @@ $('import-file').addEventListener('change', async () => {
   const pdf = Boolean(file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)));
   $('pdf-options').hidden = !pdf;
   if (pdf) {
-    const account = $('import-account').value;
-    if (account === 'amex' || account === 'td-credit' || account === 'scotia-credit') {
-      $('pdf-issuer').value = account.split('-')[0];
-    }
+    for (const id of ['pdf-issuer', 'pdf-start', 'pdf-end']) $(id).value = '';
+    $('read-pdf').click();
   }
   if (!file || pdf) return;
   try {
@@ -376,13 +412,28 @@ function classification(row, choice, load, fee) {
   return normalSplit(row.amount_cents, choice);
 }
 
+function suggestCategory(row) {
+  const payee = row.payee.toLowerCase();
+  if (/food basics|freshco|nofrills|no frills|metro|sobeys|loblaws|walmart|costco|grocer/.test(payee)) return 'Groceries';
+  if (/petro.canada|shell|esso|pioneer|ultramar|fuel/.test(payee)) return 'Fuel';
+  if (/annual fee|membership fee|interest charge|activation fee/.test(payee)) return 'Card Fees';
+  if (/uber|lyft|presto|parking|transit/.test(payee)) return 'Transportation';
+  if (/hydro|enbridge|rogers|bell canada|telus/.test(payee)) return 'Utilities';
+  if (/salary|payroll/.test(payee) && row.amount_cents > 0) return 'Income';
+  return 'Uncategorized';
+}
+
 function renderPreview() {
   $('preview-count').textContent = preview.length + (preview.length === 1 ? ' transaction' : ' transactions');
   $('preview-rows').replaceChildren(...preview.map(row => {
     const tr = element('tr');
     const include = element('input');
     include.type = 'checkbox';
-    include.checked = true;
+    const payment = ['amex', 'td-credit', 'scotia-credit'].includes(row.account_id)
+      && row.amount_cents > 0 && /\b(pay(?:ment|ments|t)|pymt|autopay|paiement)\b/i.test(row.payee);
+    include.checked = !payment;
+    include.disabled = payment;
+    if (payment) include.title = 'Credit-card payment excluded from spending';
     include.setAttribute('aria-label', 'Include ' + row.payee);
     const choice = element('select');
     choice.setAttribute('aria-label', 'Category or transfer for ' + row.payee);
@@ -392,6 +443,7 @@ function renderPreview() {
       if (row.account_id !== 'vanilla') choices.push(['checkout:vanilla', 'Prepaid load with fee']);
     }
     fillOptions(choice, choices);
+    choice.value = suggestCategory(row);
     const load = element('input');
     load.inputMode = 'decimal';
     load.placeholder = 'Load amount';
@@ -511,13 +563,42 @@ $('read-pdf').addEventListener('click', async () => {
     const { readPdfStatement } = await import('./pdf-statement.js');
     const parsed = await readPdfStatement(file, ...values);
     if ($('import-file').files[0] !== file || inputs.some((id, index) => $(id).value !== values[index])) return;
-    statement = parsed;
+    statement = parsed.rows;
+    $('pdf-issuer').value = parsed.issuer;
+    $('pdf-start').value = parsed.start;
+    $('pdf-end').value = parsed.end;
+    $('import-account').value = {amex:'amex', scotia:'scotia-credit', td:'td-credit'}[parsed.issuer];
     $('date-format').value = 'ymd';
     $('flip-sign').checked = false;
     configureMapping();
     $('import-form').requestSubmit();
   } catch (error) {
     $('import-error').textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('ai-categories').addEventListener('click', async () => {
+  const button = $('ai-categories');
+  const candidates = preview.filter(row => row.control.include.checked && row.control.choice.value === 'Uncategorized');
+  if (!candidates.length) return;
+  button.disabled = true;
+  try {
+    const merchants = [...new Set(candidates.map(row => row.payee.replace(/\d{4,}/g, '').trim()).filter(Boolean))];
+    const suggestions = new Map();
+    for (let index = 0; index < merchants.length; index += 40) {
+      const batch = merchants.slice(index, index + 40);
+      const result = await api('POST', {classification: batch});
+      batch.forEach((merchant, i) => suggestions.set(merchant, result.categories[i]));
+    }
+    for (const row of candidates) {
+      const choice = row.control.choice;
+      const category = suggestions.get(row.payee.replace(/\d{4,}/g, '').trim());
+      if (choice.value === 'Uncategorized' && categories.includes(category)) choice.value = category;
+    }
+  } catch {
+    $('import-error').textContent = 'AI suggestions are unavailable. You can still review and save the statement.';
   } finally {
     button.disabled = false;
   }

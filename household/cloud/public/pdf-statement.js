@@ -50,6 +50,24 @@ export function pageLines(items) {
   return lines.map(({parts}) => parts.sort((a, b) => a.x - b.x).map(part => part.text).join(' '));
 }
 
+export function detectStatement(lines) {
+  const header = lines.slice(0, 55);
+  const compact = header.join(' ').toLowerCase().replace(/\s/g, '');
+  const issuer = /scotiabank|scotiarewards/.test(compact) ? 'scotia'
+    : /americanexpress|amex/.test(compact) ? 'amex'
+    : /tdcanadatrust|tdbank|tdvisa|tdcreditcard/.test(compact) ? 'td'
+    : null;
+  const pattern = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s*(\d{1,2}),?\s*(20\d{2})\b/gi;
+  for (const [index, line] of header.entries()) {
+    if (!/statement\s*period|opening\s*date.*closing\s*date/i.test(line)) continue;
+    const dates = [...line.matchAll(pattern)].length >= 2 ? line : line + ' ' + (header[index + 1] || '');
+    const [start, end] = [...dates.matchAll(pattern)].map(([, month, number, year]) =>
+      year + '-' + String(months.indexOf(month.toUpperCase()) + 1).padStart(2, '0') + '-' + number.padStart(2, '0'));
+    if (start && end) return {issuer: issuer || (/opening\s*date.*closing\s*date/i.test(line) ? 'amex' : null), start, end};
+  }
+  return {issuer};
+}
+
 export async function readPdfStatement(file, issuer, start, end) {
   if (file.size > 15_000_000) throw new Error('Choose a PDF smaller than 15 MB.');
   const pdfjs = await import('/vendor/pdf.mjs');
@@ -63,7 +81,10 @@ export async function readPdfStatement(file, issuer, start, end) {
       const page = await document.getPage(number);
       lines.push(...pageLines((await page.getTextContent()).items));
     }
-    return parsePdfRows(lines, issuer, start, end);
+    const detected = detectStatement(lines);
+    const details = {issuer: issuer || detected.issuer, start: start || detected.start, end: end || detected.end};
+    if (!details.issuer || !details.start || !details.end) throw new Error('Could not identify the issuer or billing dates. Enter them below to review the PDF.');
+    return {rows: parsePdfRows(lines, details.issuer, details.start, details.end), ...details};
   } finally {
     await task.destroy();
   }

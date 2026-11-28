@@ -42,3 +42,7 @@ python3 -m venv ~/.local/share/household-pdf-venv
 ```
 
 The converter reads both dates on each transaction row and saves the purchase date. Review the row count, dates and net total against the PDF, including payments and refunds. Layout changes and scanned PDFs may require manual entry. Import the reviewed CSV into the issuing account with the signed Amount column and ISO date format. Select a Month in the ledger to see its purchases and totals, even when the statement cycle starts mid-month. The combined balance reflects the full ledger.
+
+### Optional AI category suggestions
+
+The browser first identifies the PDF's issuer and cycle dates and applies local merchant rules. To enable model suggestions in the reviewed import preview, configure `LLM_BASE_URL`, `LLM_MODEL` and sensitive `LLM_API_KEY` in Vercel, then redeploy. Use an HTTPS OpenAI-compatible endpoint. The button sends only cleaned merchant labels for eligible uncategorized rows. Review those labels and suggestions before saving. Credit-card payments are excluded at preview, while refunds can be imported. The app reports by transaction month.

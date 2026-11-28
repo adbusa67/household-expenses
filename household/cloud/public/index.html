@@ -30,6 +30,7 @@
       <div><span>Recorded inflows</span><strong id="inflows">—</strong></div>
       <div><span>Recorded spending</span><strong id="spending">—</strong></div>
     </section>
+    <section class="accounts-panel category-chart" aria-labelledby="category-title"><h2 id="category-title">Spending by category</h2><div id="category-chart"></div></section>
     <div class="workspace">
       <section class="accounts-panel" aria-labelledby="accounts-title">
         <h2 id="accounts-title">Accounts</h2>
@@ -81,11 +82,11 @@
       <p class="hint">Your file stays in this browser. Only selected, mapped transactions are sent when you save.</p>
       <div id="pdf-options" hidden>
         <div class="fields">
-          <label>PDF issuer<select id="pdf-issuer"><option value="amex">Amex</option><option value="scotia">Scotiabank</option><option value="td">TD</option></select></label>
+          <label>PDF issuer<select id="pdf-issuer"><option value="">Detect automatically</option><option value="amex">Amex</option><option value="scotia">Scotiabank</option><option value="td">TD</option></select></label>
           <label>Billing cycle start<input type="date" id="pdf-start"></label>
           <label>Billing cycle end<input type="date" id="pdf-end"></label>
         </div>
-        <p class="hint">Use the dates printed on the statement. Review extracted transactions against the PDF before saving.</p>
+        <p class="hint">The app detects the issuer and dates. Enter these details if detection needs a correction.</p>
         <button type="button" id="read-pdf" class="secondary">Read PDF</button>
       </div>
       <div id="mapping" hidden>
@@ -105,12 +106,12 @@
     </form>
     <section id="preview" hidden aria-label="Statement preview">
       <div class="preview-heading"><h3>Preview</h3><span id="preview-count"></span></div>
-      <p class="hint">Review repeated same-day amounts and deselect transfer credits that already appear from another account.</p>
+      <p class="hint">Credit-card payments are unchecked by default. Review the suggested categories and any transfers before saving.</p>
       <div class="scroll"><table>
         <thead><tr><th>Save</th><th>Date</th><th>Payee</th><th class="number">Amount</th><th>Category or transfer</th></tr></thead>
         <tbody id="preview-rows"></tbody>
       </table></div>
-      <div class="dialog-actions"><button class="primary" id="save-import" type="button">Save selected</button></div>
+      <div class="dialog-actions"><button type="button" class="secondary" id="ai-categories" hidden>Suggest categories with AI</button><button class="primary" id="save-import" type="button">Save selected</button></div>
     </section>
     <p id="import-error" class="error" role="alert"></p>
   </dialog>

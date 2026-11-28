@@ -32,3 +32,8 @@ fixtures/*
 !cloud/tools/
 !cloud/tools/statement_pdf.py
 !cloud/public/pdf-statement.js
+!cloud/AGENTS.md
+!cloud/lib/classify.mjs
+!cloud/skills/
+!cloud/skills/statement-import/
+!cloud/skills/statement-import/SKILL.md
