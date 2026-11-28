@@ -214,6 +214,14 @@ function validatePayee(name) {
   return name;
 }
 
+function statementPayee(value) {
+  const cleaned = value.normalize('NFKC')
+    .replace(/(?:[0-9][ -]?){12,}/g, '[reference removed] ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return validatePayee(cleaned);
+}
+
 async function saveRows(rows, dialog) {
   const summary = await api('POST', { transactions: rows });
   dialog.close();
@@ -483,7 +491,7 @@ $('import-form').addEventListener('submit', event => {
     preview = statement.slice(1).map((row, index) => {
       try {
         const date = parseDate(row[Number($('date-column').value)], $('date-format').value);
-        const payee = validatePayee(row[Number($('payee-column').value)].trim());
+        const payee = statementPayee(row[Number($('payee-column').value)]);
         const amount_cents = statementAmount(row, mode);
         if (!amount_cents) throw new Error('Amount is zero.');
         const key = [date, payee.normalize('NFKC').toLowerCase().replace(/\s+/g, ' '), amount_cents].join('\u0000');
@@ -491,7 +499,7 @@ $('import-form').addEventListener('submit', event => {
         occurrences.set(key, occurrence);
         return { account_id, date, payee, amount_cents, occurrence };
       } catch (exception) {
-        throw new Error('CSV row ' + (index + 2) + ': ' + exception.message);
+        throw new Error('Statement row ' + (index + 2) + ': ' + exception.message);
       }
     });
     if (preview.length > previewLimit) throw new Error('Use a statement with at most ' + previewLimit + ' transactions.');
