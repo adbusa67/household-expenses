@@ -76,9 +76,18 @@
     <form id="import-form">
       <div class="fields">
         <label>Account<select id="import-account" required></select></label>
-        <label>CSV file<input id="import-file" type="file" accept=".csv,text/csv" required></label>
+        <label>PDF or CSV file<input id="import-file" type="file" accept=".csv,text/csv,.pdf,application/pdf" required></label>
       </div>
       <p class="hint">Your file stays in this browser. Only selected, mapped transactions are sent when you save.</p>
+      <div id="pdf-options" hidden>
+        <div class="fields">
+          <label>PDF issuer<select id="pdf-issuer"><option value="amex">Amex</option><option value="scotia">Scotiabank</option><option value="td">TD</option></select></label>
+          <label>Billing cycle start<input type="date" id="pdf-start"></label>
+          <label>Billing cycle end<input type="date" id="pdf-end"></label>
+        </div>
+        <p class="hint">Use the dates printed on the statement. Review extracted transactions against the PDF before saving.</p>
+        <button type="button" id="read-pdf" class="secondary">Read PDF</button>
+      </div>
       <div id="mapping" hidden>
         <div class="fields">
           <label>Date column<select id="date-column" required></select></label>

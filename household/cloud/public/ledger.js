@@ -297,6 +297,20 @@ function autoColumn(id, labels) {
   $(id).value = index === -1 ? '' : String(index);
 }
 
+function configureMapping() {
+  for (const field of columnFields) {
+    fillOptions($(field), statement[0].map((name, index) => [String(index), name.trim() || 'Column ' + (index + 1)]), 'Choose column');
+  }
+  autoColumn('date-column', ['date', 'transaction date', 'trans date', 'posting date']);
+  autoColumn('payee-column', ['payee', 'description', 'merchant', 'transaction description']);
+  autoColumn('amount-column', ['amount', 'transaction amount', 'amount (cad)', 'cad amount']);
+  autoColumn('debit-column', ['debit', 'withdrawal', 'withdrawals', 'money out']);
+  autoColumn('credit-column', ['credit', 'deposit', 'deposits', 'money in']);
+  $('amount-mode').value = !$('amount-column').value && $('debit-column').value && $('credit-column').value ? 'separate' : 'signed';
+  updateAmountMode();
+  $('mapping').hidden = false;
+}
+
 $('import-file').addEventListener('change', async () => {
   clearPreview();
   const error = $('import-error');
@@ -304,7 +318,15 @@ $('import-file').addEventListener('change', async () => {
   const file = $('import-file').files[0];
   statement = [];
   $('mapping').hidden = true;
-  if (!file) return;
+  const pdf = Boolean(file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)));
+  $('pdf-options').hidden = !pdf;
+  if (pdf) {
+    const account = $('import-account').value;
+    if (account === 'amex' || account === 'td-credit' || account === 'scotia-credit') {
+      $('pdf-issuer').value = account.split('-')[0];
+    }
+  }
+  if (!file || pdf) return;
   try {
     if (file.size > 2_000_000) throw new Error('Choose a CSV file smaller than 2 MB.');
     const raw = await file.arrayBuffer();
@@ -320,17 +342,7 @@ $('import-file').addEventListener('change', async () => {
       content = new TextDecoder('windows-1252', { fatal: true }).decode(raw);
     }
     statement = parseCsv(content);
-    for (const field of columnFields) {
-      fillOptions($(field), statement[0].map((name, index) => [String(index), name.trim() || 'Column ' + (index + 1)]), 'Choose column');
-    }
-    autoColumn('date-column', ['date', 'transaction date', 'trans date', 'posting date']);
-    autoColumn('payee-column', ['payee', 'description', 'merchant', 'transaction description']);
-    autoColumn('amount-column', ['amount', 'transaction amount', 'amount (cad)', 'cad amount']);
-    autoColumn('debit-column', ['debit', 'withdrawal', 'withdrawals', 'money out']);
-    autoColumn('credit-column', ['credit', 'deposit', 'deposits', 'money in']);
-    $('amount-mode').value = !$('amount-column').value && $('debit-column').value && $('credit-column').value ? 'separate' : 'signed';
-    updateAmountMode();
-    $('mapping').hidden = false;
+    configureMapping();
   } catch (exception) {
     error.textContent = exception.message;
   }
@@ -475,4 +487,38 @@ refresh().catch(error => {
 
 $('month-filter').addEventListener('change', () => {
   refresh().catch(error => { $('status').textContent = error.message; });
+});
+
+for (const id of ['pdf-issuer', 'pdf-start', 'pdf-end']) {
+  $(id).addEventListener('change', () => {
+    clearPreview();
+    $('mapping').hidden = true;
+    statement = [];
+  });
+}
+
+$('read-pdf').addEventListener('click', async () => {
+  const file = $('import-file').files[0];
+  if (!file) return;
+  const inputs = ['pdf-issuer', 'pdf-start', 'pdf-end'];
+  const values = inputs.map(id => $(id).value);
+  const button = $('read-pdf');
+  clearPreview();
+  $('mapping').hidden = true;
+  $('import-error').textContent = '';
+  button.disabled = true;
+  try {
+    const { readPdfStatement } = await import('./pdf-statement.js');
+    const parsed = await readPdfStatement(file, ...values);
+    if ($('import-file').files[0] !== file || inputs.some((id, index) => $(id).value !== values[index])) return;
+    statement = parsed;
+    $('date-format').value = 'ymd';
+    $('flip-sign').checked = false;
+    configureMapping();
+    $('import-form').requestSubmit();
+  } catch (error) {
+    $('import-error').textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
 });

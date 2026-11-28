@@ -31,3 +31,4 @@ fixtures/*
 !cloud/test/*.test.mjs
 !cloud/tools/
 !cloud/tools/statement_pdf.py
+!cloud/public/pdf-statement.js

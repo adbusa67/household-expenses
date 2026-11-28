@@ -1,1 +1,16 @@
-{"name":"household-cloud","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node --test"},"dependencies":{"@libsql/client":"0.15.15"}}
+{
+  "name": "household-cloud",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "mkdir -p public/vendor && cp node_modules/pdfjs-dist/build/pdf.mjs node_modules/pdfjs-dist/build/pdf.worker.mjs public/vendor/"
+  },
+  "dependencies": {
+    "@libsql/client": "0.15.15",
+    "pdfjs-dist": "6.5.438"
+  }
+}

@@ -33,7 +33,7 @@ From this folder, run `npm ci` and `npm test` with Node 22 or newer. The public 
 
 ## Import a text-based PDF statement
 
-Use the local converter for the Amex, Scotiabank and TD credit-card layouts. It requires Python and pdfplumber. Run the converter with the statement's actual opening and closing dates, including the years. Choose a CSV destination outside the repository.
+Choose PDF in Import statement, select the issuer, and enter the billing cycle dates. The browser extracts rows for review. The local command below is also available for the Amex, Scotiabank and TD credit-card layouts. It requires Python and pdfplumber. Run the converter with the statement's actual opening and closing dates, including the years. Choose a CSV destination outside the repository.
 
 ```sh
 python3 -m venv ~/.local/share/household-pdf-venv
