@@ -44,8 +44,10 @@ function describeSplits(row) {
 function render() {
   const selected = $('account-filter').value;
   $('overall').textContent = money(accounts.reduce((total, account) => total + account.balance_cents, 0));
-  $('inflows').textContent = money(totals.reduce((total, month) => total + month.income_cents, 0));
-  $('spending').textContent = money(totals.reduce((total, month) => total + month.spending_cents, 0));
+  const month = $('month-filter').value;
+  const visibleTotals = month ? totals.filter(row => row.month === month) : totals;
+  $('inflows').textContent = money(visibleTotals.reduce((total, month) => total + month.income_cents, 0));
+  $('spending').textContent = money(visibleTotals.reduce((total, month) => total + month.spending_cents, 0));
 
   $('accounts').replaceChildren(...accounts.map(account => {
     const item = element('li');
@@ -99,7 +101,7 @@ function render() {
 }
 
 async function api(method, payload) {
-  const response = await fetch('/api/ledger', {
+  const response = await fetch('/api/ledger' + (method === 'GET' && $('month-filter').value ? '?month=' + encodeURIComponent($('month-filter').value) : ''), {
     method,
     cache: 'no-store',
     headers: payload ? { 'Content-Type': 'application/json' } : undefined,
@@ -112,10 +114,15 @@ async function api(method, payload) {
 }
 
 async function refresh(message = '') {
+  const requestedMonth = $('month-filter').value;
   const data = await api('GET');
+  if ($('month-filter').value !== requestedMonth) return;
   accounts = data.accounts;
   transactions = data.transactions;
   totals = data.monthly_totals;
+  const formatter = new Intl.DateTimeFormat('en-CA', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+  fillOptions($('month-filter'), totals.map(({month}) => [month, formatter.format(new Date(month + '-01T00:00:00Z'))]), 'All months');
+  $('month-filter').value = requestedMonth;
   const accountOptions = accounts.map(({ id, name }) => [id, name]);
   fillOptions($('account-filter'), accountOptions, 'All accounts');
   fillOptions($('manual-account'), accountOptions);
@@ -464,4 +471,8 @@ refresh().catch(error => {
     link.href = '/api/ledger';
     $('status').append(' ', link);
   }
+});
+
+$('month-filter').addEventListener('change', () => {
+  refresh().catch(error => { $('status').textContent = error.message; });
 });

@@ -68,11 +68,13 @@ export async function updateSplits(db, body) {
     return {updated:true};
   } catch (e) { await tx.rollback(); throw e; } finally { tx.close(); }
 }
-export async function readLedger(db) {
+export async function readLedger(db, month = null) {
+  const recent = "SELECT id FROM transactions WHERE (? IS NULL OR substr(date,1,7)=?) ORDER BY date DESC,id DESC LIMIT 200";
+  const args = [month, month];
   const [a,t,s,totals] = await db.batch([
     `SELECT a.id,a.name, COALESCE((SELECT SUM(amount_cents) FROM transactions WHERE account_id=a.id),0)-COALESCE((SELECT SUM(amount_cents) FROM splits WHERE transfer_account_id=a.id),0) AS balance_cents FROM accounts a ORDER BY a.rowid`,
-    'SELECT id,account_id,date,payee,amount_cents FROM transactions ORDER BY date DESC,id DESC LIMIT 200',
-    'SELECT transaction_id,category,amount_cents,transfer_account_id FROM splits WHERE transaction_id IN (SELECT id FROM transactions ORDER BY date DESC,id DESC LIMIT 200) ORDER BY transaction_id,position',
+    {sql: `SELECT id,account_id,date,payee,amount_cents FROM transactions WHERE id IN (${recent}) ORDER BY date DESC,id DESC`, args},
+    {sql: `SELECT transaction_id,category,amount_cents,transfer_account_id FROM splits WHERE transaction_id IN (${recent}) ORDER BY transaction_id,position`, args},
     `SELECT substr(t.date,1,7) AS month, SUM(CASE WHEN s.transfer_account_id IS NULL AND s.category <> 'Opening Balance' AND s.amount_cents<0 THEN -s.amount_cents ELSE 0 END) AS spending_cents, SUM(CASE WHEN s.transfer_account_id IS NULL AND s.category <> 'Opening Balance' AND s.amount_cents>0 THEN s.amount_cents ELSE 0 END) AS income_cents FROM splits s JOIN transactions t ON t.id=s.transaction_id GROUP BY substr(t.date,1,7) ORDER BY month DESC LIMIT 120`,
   ], 'read');
   const grouped = new Map(); for (const x of s.rows) { const key=String(x.transaction_id); if(!grouped.has(key)) grouped.set(key,[]); grouped.get(key).push({category:x.category,amount_cents:Number(x.amount_cents),transfer_account_id:x.transfer_account_id}); }

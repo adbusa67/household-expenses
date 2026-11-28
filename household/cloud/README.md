@@ -30,3 +30,15 @@ For a rough storage benchmark, a local SQLite database using the ledger tables a
 ## Local checks
 
 From this folder, run `npm ci` and `npm test` with Node 22 or newer. The public files contain no database credentials. Keep local credentials, statements, database files and Vercel project metadata outside version control.
+
+## Import a text-based PDF statement
+
+Use the local converter for the Amex, Scotiabank and TD credit-card layouts. It requires Python and pdfplumber. Run the converter with the statement's actual opening and closing dates, including the years. Choose a CSV destination outside the repository.
+
+```sh
+python3 -m venv ~/.local/share/household-pdf-venv
+~/.local/share/household-pdf-venv/bin/python -m pip install pdfplumber
+~/.local/share/household-pdf-venv/bin/python tools/statement_pdf.py amex ~/Downloads/example.pdf 2026-09-16 2026-10-15 ~/Downloads/example-review.csv
+```
+
+The converter reads both dates on each transaction row and saves the purchase date. Review the row count, dates and net total against the PDF, including payments and refunds. Layout changes and scanned PDFs may require manual entry. Import the reviewed CSV into the issuing account with the signed Amount column and ISO date format. Select a Month in the ledger to see its purchases and totals, even when the statement cycle starts mid-month. The combined balance reflects the full ledger.

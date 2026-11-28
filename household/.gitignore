@@ -29,3 +29,5 @@ fixtures/*
 !cloud/public/statement.js
 !cloud/test/
 !cloud/test/*.test.mjs
+!cloud/tools/
+!cloud/tools/statement_pdf.py

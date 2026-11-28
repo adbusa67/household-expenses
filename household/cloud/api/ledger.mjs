@@ -37,7 +37,11 @@ export default async function handler(req,res) {
     } catch (e) { await transaction.rollback(); throw e; } finally { transaction.close(); }
     if (blocked) { res.setHeader('Retry-After','900'); return reply(res,429,{error:'Try again later'}); }
     if (!valid) { res.setHeader('WWW-Authenticate','Basic realm="Household", charset="UTF-8"'); return reply(res,401,{error:'Authentication required'}); }
-    if (req.method === 'GET') return reply(res,200,await readLedger(db));
+    if (req.method === 'GET') {
+      const month = new URL(req.url || '/', 'https://localhost').searchParams.get('month');
+      if (month !== null && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return reply(res,400,{error:'Invalid month'});
+      return reply(res,200,await readLedger(db, month));
+    }
     try { return reply(res,200,await (req.method === 'PATCH' ? updateSplits(db,req.body) : importTransactions(db,req.body))); }
     catch (e) { if (/^(Invalid|Splits must|Source ID conflicts|Transaction limit)/.test(e.message)) return reply(res,400,{error:e.message}); throw e; }
   } catch { return reply(res,503,{error:'Service unavailable'}); }
